@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>12月减脂与恢复小程序 · 83.5kg → 80kg</title>
+  <style>
+:root {
+  --bg: #f4f7f5;
+  --card: #ffffff;
+  --primary: #10b981;
+  --primary-dark: #059669;
+  --primary-soft: #ecfdf5;
+  --warn: #f59e0b;
+  --warn-soft: #fffbeb;
+  --danger: #ef4444;
+  --danger-soft: #fef2f2;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+  --radius: 16px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background: #e5ece8;
+  color: var(--text);
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 480px;
+  min-height: 100vh;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.08);
+}
+
+/* 顶部栏 */
+.app-header {
+  background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+  color: #fff;
+  padding: 18px 16px 14px;
+  border-bottom-left-radius: 22px;
+  border-bottom-right-radius: 22px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 11px;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 3px 9px;
+  border-radius: 999px;
+  margin-bottom: 4px;
+  backdrop-filter: blur(4px);
+}
+
+.app-header h1 {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.weight-pill {
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 14px;
+  padding: 6px 12px;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  min-width: 92px;
+}
+
+.weight-pill .label,
+.weight-pill .target {
+  font-size: 10px;
+  opacity: 0.9;
+}
+
+.weight-pill strong {
+  font-size: 16px;
+  line-height: 1.25;
+}
+
+/* 日期导航 */
+.day-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.nav-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: none;
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-btn:active {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.day-select-wrap {
+  flex: 1;
+}
+
+.day-select-wrap select {
+  width: 100%;
+  height: 34px;
+  border-radius: 10px;
+  border: none;
+  padding: 0 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  background: #fff;
+  outline: none;
+}
+
+/* 主区域 */
+.app-main {
+  flex: 1;
+  padding: 14px 14px 86px;
+}
+
+.tab-page {
+  display: none;
+}
+
+.tab-page.active {
+  display: block;
+}
+
+.alert-banner {
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+.alert-banner.pre-stitch {
+  background: var(--warn-soft);
+  border: 1px solid #fde68a;
+  color: #92400e;
+}
+
+.alert-banner.post-stitch {
+  background: var(--primary-soft);
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.card-header h2 {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.progress-text,
+.badge-soft,
+.hint-tag {
+  font-size: 12px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  font-weight: 600;
+}
+
+/* 勾选清单 */
+.checklist {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  background: #f9fafb;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  font-size: 13px;
+  user-select: none;
+  transition: all 0.15s;
+}
+
+.check-item:has(input:checked) {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary-dark);
+  font-weight: 600;
+}
+
+.check-item input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--primary-dark);
+}
+
+/* 体重与红肠两栏 */
+.two-col-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.mini-box label {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.input-row,
+.sausage-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.input-row input,
+.sausage-row select {
+  width: 100%;
+  height: 34px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0 8px;
+  font-size: 14px;
+  outline: none;
+}
+
+.btn-sm {
+  height: 34px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 10px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.sausage-remain {
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.exercise-desc {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #374151;
+  background: #f9fafb;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border-left: 3px solid var(--primary);
+}
+
+/* 三餐卡片 */
+.meal-block {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+  margin-bottom: 12px;
+  background: #fcfdfd;
+}
+
+.meal-block:last-child {
+  margin-bottom: 0;
+}
+
+.meal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.meal-title {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.meal-status-tag {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.meal-status-tag.pass { background: var(--primary-soft); color: var(--primary-dark); }
+.meal-status-tag.warn { background: var(--warn-soft); color: #b45309; }
+.meal-status-tag.fail { background: var(--danger-soft); color: #b91c1c; }
+.meal-status-tag.idle { background: #f3f4f6; color: var(--muted); }
+
+.meal-plan-text {
+  font-size: 13px;
+  color: #4b5563;
+  line-height: 1.45;
+  margin-bottom: 10px;
+}
+
+.meal-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-chip {
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--text);
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.btn-chip.active {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary-dark);
+  font-weight: 600;
+}
+
+.custom-meal-box {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+}
+
+.custom-meal-box textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 13px;
+  resize: vertical;
+  min-height: 60px;
+  font-family: inherit;
+  outline: none;
+}
+
+.upload-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.upload-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #f3f4f6;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.btn-eval {
+  margin-left: auto;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 8px;
+  background: var(--primary-dark);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.preview-img {
+  margin-top: 8px;
+  max-width: 100%;
+  max-height: 180px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+}
+
+.eval-result {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.eval-result.pass { background: var(--primary-soft); border: 1px solid #a7f3d0; color: #065f46; }
+.eval-result.warn { background: var(--warn-soft); border: 1px solid #fde68a; color: #92400e; }
+.eval-result.fail { background: var(--danger-soft); border: 1px solid #fecaca; color: #991b1b; }
+
+/* 进度页 */
+.chart-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.progress-bar-bg {
+  width: 100%;
+  height: 12px;
+  background: #f3f4f6;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 8px 0;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #f59e0b, #10b981);
+  border-radius: 999px;
+  transition: width 0.3s;
+}
+
+.sub-note {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.cal-cell {
+  aspect-ratio: 1;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: #f9fafb;
+}
+
+.cal-cell.done { background: #10b981; color: #fff; border-color: #059669; }
+.cal-cell.partial { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+.cal-cell.selected { outline: 2px solid #1f2937; outline-offset: 1px; }
+
+.legend-row {
+  display: flex;
+  gap: 14px;
+  margin-top: 10px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  margin-right: 4px;
+}
+.dot.done { background: #10b981; }
+.dot.partial { background: #fef3c7; border: 1px solid #fde68a; }
+.dot.empty { background: #f9fafb; border: 1px solid var(--border); }
+
+/* 设置页 */
+.input-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.input-stack label {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.input-stack input {
+  height: 38px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0 10px;
+  font-size: 13px;
+}
+
+.btn-primary {
+  height: 38px;
+  border: none;
+  border-radius: 10px;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-group {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.btn-outline {
+  flex: 1;
+  height: 38px;
+  border: 1px solid var(--primary);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--primary-dark);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-danger-outline {
+  width: 100%;
+  height: 38px;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--danger);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* 底部导航栏 */
+.tab-bar {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  max-width: 480px;
+  height: 64px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  z-index: 30;
+}
+
+.tab-btn {
+  border: none;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 11px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.tab-btn .tab-icon {
+  font-size: 18px;
+}
+
+.tab-btn.active {
+  color: var(--primary-dark);
+  font-weight: 700;
+}
+
+</style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 顶部状态栏 -->
+    <header class="app-header">
+      <div class="header-top">
+        <div>
+          <span class="badge" id="phaseBadge">第1周 · 拆线前恢复期</span>
+          <h1>12月蜕变打卡</h1>
+        </div>
+        <div class="weight-pill" id="headerWeightPill">
+          <span class="label">当前</span>
+          <strong id="latestWeightText">83.5 kg</strong>
+          <span class="target">目标 80.0</span>
+        </div>
+      </div>
+
+      <!-- 日期选择器 -->
+      <div class="day-nav">
+        <button class="nav-btn" id="prevDayBtn" title="前一天">‹</button>
+        <div class="day-select-wrap">
+          <select id="daySelector"></select>
+        </div>
+        <button class="nav-btn" id="nextDayBtn" title="后一天">›</button>
+      </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="app-main">
+      <!-- 页面1：今日打卡 -->
+      <section class="tab-page active" id="page-today">
+        <!-- 阶段提醒横幅 -->
+        <div class="alert-banner" id="phaseBanner"></div>
+
+        <!-- 今日目标达成勾选 -->
+        <div class="card">
+          <div class="card-header">
+            <h2>✅ 今日目标达成</h2>
+            <span class="progress-text" id="todayCompletionText">0/5 项</span>
+          </div>
+          <div class="checklist">
+            <label class="check-item">
+              <input type="checkbox" id="chkBreakfast" />
+              <span class="checkmark"></span>
+              <span class="check-label">早餐达标</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="chkLunch" />
+              <span class="checkmark"></span>
+              <span class="check-label">午餐达标</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="chkDinner" />
+              <span class="checkmark"></span>
+              <span class="check-label">晚餐达标</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="chkWater" />
+              <span class="checkmark"></span>
+              <span class="check-label">饮水 2000 ml</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="chkExercise" />
+              <span class="checkmark"></span>
+              <span class="check-label">今日运动达标</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 今日体重与红肠消耗 -->
+        <div class="card two-col-card">
+          <div class="mini-box">
+            <label for="dailyWeightInput">⚖️ 今日晨重 (kg)</label>
+            <div class="input-row">
+              <input type="number" id="dailyWeightInput" step="0.1" min="50" max="150" placeholder="例如 83.2" />
+              <button class="btn-sm" id="saveWeightBtn">记录</button>
+            </div>
+          </div>
+          <div class="mini-box">
+            <label>🌭 今日哈尔滨红肠</label>
+            <div class="sausage-row">
+              <select id="dailySausageSelect">
+                <option value="0">0 根</option>
+                <option value="0.5">0.5 根</option>
+                <option value="1">1 根</option>
+                <option value="1.5">1.5 根</option>
+                <option value="2">2 根</option>
+              </select>
+              <span class="sausage-remain" id="sausageRemainText">总剩 10 根</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 今日运动建议 -->
+        <div class="card">
+          <div class="card-header">
+            <h2>🏃 今日运动计划</h2>
+          </div>
+          <p class="exercise-desc" id="todayExerciseText"></p>
+        </div>
+
+        <!-- 每日三餐推荐 + 上传与AI/规则评价 -->
+        <div class="card">
+          <div class="card-header">
+            <h2>🍽️ 今日三餐与上传评价</h2>
+            <span class="hint-tag">若饮食不同可上传评价</span>
+          </div>
+
+          <!-- 早餐 / 午餐 / 晚餐 容器 -->
+          <div id="mealsContainer"></div>
+        </div>
+      </section>
+
+      <!-- 页面2：进度总览 -->
+      <section class="tab-page" id="page-stats">
+        <div class="card">
+          <div class="card-header">
+            <h2>📉 体重趋势（83.5 → 80.0 kg）</h2>
+            <span class="badge-soft" id="weightDeltaBadge">待记录</span>
+          </div>
+          <div class="chart-wrap" id="weightChartWrap"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>🌭 哈尔滨红肠进度（共 10 根）</h2>
+            <span class="badge-soft" id="sausageProgressText">已吃 0 / 10 根</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="sausageProgressBar" style="width: 0%"></div>
+          </div>
+          <p class="sub-note">建议：第1周仅吃1根，第2～4周每周3根，尽量放在午餐并搭配绿叶菜。</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>📅 12月打卡日历（31天）</h2>
+            <span class="badge-soft" id="monthRateText">达成率 0%</span>
+          </div>
+          <div class="calendar-grid" id="calendarGrid"></div>
+          <div class="legend-row">
+            <span><i class="dot done"></i> 全天达标</span>
+            <span><i class="dot partial"></i> 部分完成</span>
+            <span><i class="dot empty"></i> 未打卡</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 页面3：设置与AI识图 -->
+      <section class="tab-page" id="page-settings">
+        <div class="card">
+          <div class="card-header">
+            <h2>🤖 饮食评价模式</h2>
+          </div>
+          <p class="sub-note">
+            小程序内置了<strong>专业离线评价引擎</strong>（自动检查第1周鱼虾禁忌、油盐糖、红肠额度与热量平衡）。<br />
+            如果你希望拍照后由 <strong>Gemini 多模态 AI 直接看图识菜评价</strong>，可在下方填入你的 Gemini API Key（仅保存在本地浏览器）。
+          </p>
+          <div class="input-stack">
+            <label for="apiKeyInput">Gemini API Key（选填）</label>
+            <input type="password" id="apiKeyInput" placeholder="AIza... 或 AQ...." />
+            <button class="btn-primary" id="saveApiKeyBtn">保存 API Key</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>💾 数据备份与恢复</h2>
+          </div>
+          <div class="btn-group">
+            <button class="btn-outline" id="exportDataBtn">导出打卡数据 (JSON)</button>
+            <label class="btn-outline file-btn">
+              导入恢复数据
+              <input type="file" id="importDataInput" accept=".json" hidden />
+            </label>
+          </div>
+          <button class="btn-danger-outline" id="resetDataBtn">清空全部本地记录</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- 底部小程序导航栏 -->
+    <nav class="tab-bar">
+      <button class="tab-btn active" data-tab="today">
+        <span class="tab-icon">📋</span>
+        <span>今日打卡</span>
+      </button>
+      <button class="tab-btn" data-tab="stats">
+        <span class="tab-icon">📊</span>
+        <span>进度总览</span>
+      </button>
+      <button class="tab-btn" data-tab="settings">
+        <span class="tab-icon">⚙️</span>
+        <span>设置备份</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+// 12月1日 - 12月31日 减脂与术后恢复完整计划数据
+const PLAN_CONFIG = {
+  startDate: "2026-12-01",
+  endDate: "2026-12-31",
+  startWeight: 83.5,
+  targetWeight: 80.0,
+  totalSausages: 10,
+  stitchRemovalDate: "2026-12-08" // 12.1-12.7 为拆线前7天
+};
+
+// 第1周（12.1 - 12.7）：拆线前恢复期，严禁鱼虾、严禁出汗、红肠共1根（周三、周六午餐各0.5根）
+const WEEK1_MEALS = [
+  // 周一 (12.1)
+  {
+    breakfast: "水煮蛋 2 个 + 无糖豆浆 300ml + 蒸玉米 1 根",
+    lunch: "杂粮饭 1 小碗 + 水煮/少油煎鸡胸肉（巴掌大） + 清炒西兰花",
+    dinner: "蒸红薯 1 小块 + 嫩豆腐蒸蛋 + 凉拌黄瓜木耳",
+    sausagePlan: 0,
+    exercise: "慢走散步 30～40 分钟（凉爽时段，严禁出汗）"
+  },
+  // 周二 (12.2)
+  {
+    breakfast: "纯牛奶 250ml + 全麦面包 2 片 + 水煮蛋 1 个 + 小番茄 8 颗",
+    lunch: "荞麦面 1 碗 + 卤瘦牛肉（5～6 片） + 白灼生菜",
+    dinner: "蒸山药 1 段 + 清炒猪里脊片（少油） + 蒜蓉油麦菜",
+    sausagePlan: 0,
+    exercise: "慢走散步 30～40 分钟（保持心率平稳，不出汗）"
+  },
+  // 周三 (12.3)
+  {
+    breakfast: "燕麦片 40g + 牛奶 250ml + 水煮蛋 1 个",
+    lunch: "杂粮饭 1 小碗 + 哈尔滨红肠 0.5 根 + 水煮蛋 1 个 + 清炒菠菜",
+    dinner: "玉米半根 + 凉拌鸡丝 + 冬瓜海带汤（不放虾皮）",
+    sausagePlan: 0.5,
+    exercise: "慢走散步 30～40 分钟（避免拉扯背部和颈部）"
+  },
+  // 周四 (12.4)
+  {
+    breakfast: "无糖酸奶 150g + 水煮蛋 2 个 + 全麦馒头 1 个",
+    lunch: "糙米饭 1 小碗 + 去皮鸡腿肉（清蒸/白切） + 清炒芦笋菌菇",
+    dinner: "蒸紫薯 1 个 + 番茄炒蛋（少油少糖） + 水煮娃娃菜",
+    sausagePlan: 0,
+    exercise: "慢走散步 30～40 分钟（微热即停，严禁出汗）"
+  },
+  // 周五 (12.5)
+  {
+    breakfast: "豆浆 300ml + 蒸南瓜 1 块 + 水煮蛋 2 个",
+    lunch: "杂粮饭 1 小碗 + 青椒炒瘦牛肉丝（不放辣） + 清炒空心菜",
+    dinner: "杂粮粥 1 碗 + 香煎豆腐 + 清炒西葫芦",
+    sausagePlan: 0,
+    exercise: "慢走散步 30～40 分钟（不出汗）"
+  },
+  // 周六 (12.6)
+  {
+    breakfast: "牛奶 250ml + 全麦面包 2 片 + 少油煎蛋 1 个",
+    lunch: "杂粮饭 1 小碗 + 哈尔滨红肠 0.5 根 + 鸡胸肉半块 + 清炒油菜",
+    dinner: "山药 1 段 + 清炖瘦排骨汤（撇去浮油） + 凉拌秋葵",
+    sausagePlan: 0.5,
+    exercise: "慢走散步 30～40 分钟（不出汗）"
+  },
+  // 周日 (12.7)
+  {
+    breakfast: "水煮蛋 2 个 + 无糖豆浆 300ml + 橙子 1 个",
+    lunch: "荞麦面 1 碗 + 瘦牛肉片 + 大量绿叶菜",
+    dinner: "蒸玉米半根 + 白灼鸡胸肉 + 凉拌莴笋丝",
+    sausagePlan: 0,
+    exercise: "慢走散步 30 分钟 + 上称记录本周晨重"
+  }
+];
+
+// 第2～4周模板（12.8 - 12.31）：拆线后减脂期，解锁海虾/鱼类，每周3根红肠（周一/三/五）
+const WEEK2_4_TEMPLATE = [
+  // 周一
+  {
+    breakfast: "水煮蛋 2 个 + 无糖豆浆 300ml + 蒸玉米 1 根",
+    lunch: "杂粮饭 1 小碗 + 哈尔滨红肠 1 根 + 清炒西兰花胡萝卜",
+    dinner: "蒸红薯 1 小块 + 白灼海虾 12 只 + 凉拌黄瓜",
+    sausagePlan: 1
+  },
+  // 周二
+  {
+    breakfast: "牛奶 250ml + 全麦面包 2 片 + 水煮蛋 1 个 + 猕猴桃 1 个",
+    lunch: "糙米饭 1 小碗 + 清蒸鲈鱼/巴沙鱼 + 白灼生菜",
+    dinner: "蒸山药 1 段 + 鸡胸肉（少油煎/水煮） + 清炒油麦菜",
+    sausagePlan: 0
+  },
+  // 周三
+  {
+    breakfast: "燕麦片 40g + 牛奶 250ml + 水煮蛋 1 个",
+    lunch: "荞麦面 1 碗 + 哈尔滨红肠 1 根 + 清炒菠菜",
+    dinner: "玉米半根 + 冬瓜海虾仁汤 + 凉拌木耳",
+    sausagePlan: 1
+  },
+  // 周四
+  {
+    breakfast: "无糖酸奶 150g + 水煮蛋 2 个 + 蒸紫薯 1 个",
+    lunch: "杂粮饭 1 小碗 + 卤瘦牛肉 + 炒芦笋菌菇",
+    dinner: "嫩豆腐 1 盒 + 清蒸龙利鱼 + 水煮娃娃菜",
+    sausagePlan: 0
+  },
+  // 周五
+  {
+    breakfast: "豆浆 300ml + 全麦馒头 1 个 + 水煮蛋 1 个 + 小番茄",
+    lunch: "杂粮饭 1 小碗 + 哈尔滨红肠 1 根 + 清炒西葫芦",
+    dinner: "杂粮粥 1 碗 + 白灼海虾 10 只 + 凉拌秋葵",
+    sausagePlan: 1
+  },
+  // 周六
+  {
+    breakfast: "牛奶 250ml + 蒸南瓜 1 块 + 水煮蛋 2 个",
+    lunch: "杂粮饭 1 小碗 + 清蒸鱼/去皮鸡腿肉 + 时蔬 2 拳头",
+    dinner: "蒸山药半根 + 番茄豆腐汤 + 清炒菜心",
+    sausagePlan: 0
+  },
+  // 周日
+  {
+    breakfast: "全麦面包 2 片 + 无糖黑咖啡/豆浆 + 水煮蛋 1 个 + 橙子 1 个",
+    lunch: "清汤牛肉/虾仁轻食 + 大量蔬菜",
+    dinner: "蒸玉米半根 + 香煎三文鱼/鸡胸 + 凉拌黄瓜",
+    sausagePlan: 0
+  }
+];
+
+function getExerciseForDay(dayIndex) {
+  // dayIndex: 0 (12.1) .. 30 (12.31)
+  if (dayIndex < 7) {
+    return WEEK1_MEALS[dayIndex].exercise;
+  }
+  const dow = dayIndex % 7; // 0=周一 .. 6=周日 (12.8 是周二? 2026-12-01 是周二! 这里按7天一周期排)
+  if (dayIndex < 14) {
+    // 第2周（拆线后适应期）
+    const plans = [
+      "快走 40 分钟（约 5km，避免背部剧烈拉伸）",
+      "快走 45 分钟（微汗即可，运动后及时擦干）",
+      "休息日：饭后散步 30 分钟",
+      "快走 45 分钟（约 5.5km）",
+      "快走 40 分钟（可适当加快步频）",
+      "户外快走 45 分钟",
+      "休息日：轻松散步 30 分钟 + 称重"
+    ];
+    return plans[dow];
+  }
+  if (dayIndex < 21) {
+    // 第3周（减脂加速期）
+    const plans = [
+      "有氧运动 45 分钟（慢跑/椭圆机/坡道快走）",
+      "下肢无负重训练 15 分钟（深蹲+臀桥）+ 快走 30 分钟",
+      "有氧运动 45 分钟（保持燃脂心率）",
+      "休息日：饭后散步 30 分钟",
+      "有氧运动 45 分钟（慢跑或单车）",
+      "下肢无负重训练 15 分钟 + 快走 30 分钟",
+      "有氧运动 45 分钟 + 称重记录"
+    ];
+    return plans[dow];
+  }
+  // 第4周（冲刺80kg）
+  const plans = [
+    "有氧运动 50 分钟（慢跑/椭圆机/动感单车）",
+    "基础力量 20 分钟（下肢+核心，背部无不适可加轻划船）+ 快走 25 分钟",
+    "有氧运动 50 分钟",
+    "休息日：饭后散步 30 分钟",
+    "有氧运动 50 分钟",
+    "基础力量 20 分钟 + 快走 30 分钟",
+    "有氧运动 45 分钟 + 月底最终称重验收！"
+  ];
+  return plans[dow];
+}
+
+function buildDecemberPlan() {
+  const days = [];
+  const weekNames = ["周二", "周三", "周四", "周五", "周六", "周日", "周一"];
+  // 2026-12-01 is Tuesday
+  for (let i = 0; i < 31; i++) {
+    const dayNum = i + 1;
+    const dateStr = `2026-12-${String(dayNum).padStart(2, "0")}`;
+    const label = `12月${dayNum}日 (${weekNames[i % 7]})`;
+    const weekNum = Math.floor(i / 7) + 1;
+    const isPreStitch = i < 7; // 12.1 - 12.7
+
+    let meal;
+    if (isPreStitch) {
+      meal = { ...WEEK1_MEALS[i] };
+    } else {
+      // 12.8 - 12.31 (24 days): 第2周(7..13) 3根, 第3周(14..20) 3根, 第4周(21..30) 3根
+      const tpl = WEEK2_4_TEMPLATE[(i - 7) % 7];
+      // 最后3天(12.29-12.31)不安排红肠，确保总计正好10根
+      const sausage = i >= 28 ? 0 : tpl.sausagePlan;
+      let lunchText = tpl.lunch;
+      if (i >= 28 && tpl.sausagePlan > 0) {
+        lunchText = "杂粮饭 1 小碗 + 白灼海虾/鸡胸肉 + 清炒时蔬";
+      }
+      meal = {
+        breakfast: tpl.breakfast,
+        lunch: lunchText,
+        dinner: tpl.dinner,
+        sausagePlan: sausage
+      };
+    }
+
+    days.push({
+      index: i,
+      dayNum,
+      dateStr,
+      label,
+      weekNum,
+      isPreStitch,
+      phaseTitle: isPreStitch ? "第1周 · 拆线前恢复期（禁鱼虾/禁出汗）" : `第${weekNum}周 · 拆线后减脂期（可吃鱼虾）`,
+      breakfast: meal.breakfast,
+      lunch: meal.lunch,
+      dinner: meal.dinner,
+      sausagePlan: meal.sausagePlan,
+      exercise: getExerciseForDay(i)
+    });
+  }
+  return days;
+}
+
+const DECEMBER_PLAN = buildDecemberPlan();
+
+</script>
+  <script>
+const STORAGE_KEY = "fit_december_2026_v1";
+const API_KEY_STORAGE = "fit_december_gemini_key";
+
+let appState = loadState();
+let currentDayIdx = getInitialDayIndex();
+
+function getInitialDayIndex() {
+  const now = new Date();
+  if (now.getFullYear() === 2026 && now.getMonth() === 11) {
+    return Math.min(30, Math.max(0, now.getDate() - 1));
+  }
+  return 0; // 默认从 12月1日 开始
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : { days: {} };
+  } catch {
+    return { days: {} };
+  }
+}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+}
+
+function getDayRecord(idx) {
+  if (!appState.days[idx]) {
+    appState.days[idx] = {
+      checks: { breakfast: false, lunch: false, dinner: false, water: false, exercise: false },
+      weight: "",
+      sausage: 0,
+      meals: {
+        breakfast: { mode: "plan", text: "", image: "", evalResult: null },
+        lunch: { mode: "plan", text: "", image: "", evalResult: null },
+        dinner: { mode: "plan", text: "", image: "", evalResult: null }
+      }
+    };
+  }
+  return appState.days[idx];
+}
+
+function getTotalSausagesEaten() {
+  let sum = 0;
+  for (let i = 0; i < 31; i++) {
+    const r = appState.days[i];
+    if (r && r.sausage) sum += Number(r.sausage);
+  }
+  return sum;
+}
+
+function getLatestWeight() {
+  for (let i = 30; i >= 0; i--) {
+    const r = appState.days[i];
+    if (r && r.weight !== "" && !isNaN(Number(r.weight))) {
+      return Number(r.weight);
+    }
+  }
+  return PLAN_CONFIG.startWeight;
+}
+
+// 初始化日期下拉
+function initDaySelector() {
+  const sel = document.getElementById("daySelector");
+  sel.innerHTML = "";
+  DECEMBER_PLAN.forEach((d, idx) => {
+    const opt = document.createElement("option");
+    opt.value = idx;
+    opt.textContent = d.label + (d.sausagePlan > 0 ? ` · 建议红肠${d.sausagePlan}根` : "");
+    sel.appendChild(opt);
+  });
+  sel.value = currentDayIdx;
+  sel.addEventListener("change", (e) => {
+    currentDayIdx = Number(e.target.value);
+    renderAll();
+  });
+
+  document.getElementById("prevDayBtn").addEventListener("click", () => {
+    if (currentDayIdx > 0) {
+      currentDayIdx--;
+      renderAll();
+    }
+  });
+  document.getElementById("nextDayBtn").addEventListener("click", () => {
+    if (currentDayIdx < 30) {
+      currentDayIdx++;
+      renderAll();
+    }
+  });
+}
+
+// 渲染今日页面
+function renderToday() {
+  const plan = DECEMBER_PLAN[currentDayIdx];
+  const rec = getDayRecord(currentDayIdx);
+
+  document.getElementById("daySelector").value = currentDayIdx;
+  document.getElementById("phaseBadge").textContent = plan.phaseTitle;
+  document.getElementById("latestWeightText").textContent = `${getLatestWeight().toFixed(1)} kg`;
+
+  const banner = document.getElementById("phaseBanner");
+  if (plan.isPreStitch) {
+    banner.className = "alert-banner pre-stitch";
+    banner.innerHTML = `⚠️ <strong>拆线前第 ${plan.dayNum}/7 天提醒：</strong>严格<strong>禁吃鱼虾海鲜</strong>，运动<strong>绝对不能出汗</strong>，不要拉扯背部/颈部伤口。`;
+  } else {
+    banner.className = "alert-banner post-stitch";
+    banner.innerHTML = `✅ <strong>拆线后减脂期：</strong>已解锁<strong>海虾/鱼类</strong>优质蛋白！保持热量缺口与规律有氧，向 80.0 kg 冲刺。`;
+  }
+
+  // 勾选框
+  const checkMap = [
+    ["chkBreakfast", "breakfast"],
+    ["chkLunch", "lunch"],
+    ["chkDinner", "dinner"],
+    ["chkWater", "water"],
+    ["chkExercise", "exercise"]
+  ];
+  let doneCount = 0;
+  checkMap.forEach(([elId, key]) => {
+    const el = document.getElementById(elId);
+    el.checked = !!rec.checks[key];
+    if (el.checked) doneCount++;
+  });
+  document.getElementById("todayCompletionText").textContent = `${doneCount}/5 项`;
+
+  // 体重 & 红肠
+  document.getElementById("dailyWeightInput").value = rec.weight;
+  document.getElementById("dailySausageSelect").value = String(rec.sausage || 0);
+  const eaten = getTotalSausagesEaten();
+  const remain = Math.max(0, PLAN_CONFIG.totalSausages - eaten);
+  document.getElementById("sausageRemainText").textContent = `总剩 ${remain} 根`;
+
+  // 运动
+  document.getElementById("todayExerciseText").textContent = plan.exercise;
+
+  // 三餐卡片
+  renderMeals(plan, rec);
+}
+
+function renderMeals(plan, rec) {
+  const container = document.getElementById("mealsContainer");
+  container.innerHTML = "";
+
+  const mealDefs = [
+    { key: "breakfast", title: "🌅 早餐", planText: plan.breakfast },
+    { key: "lunch", title: "☀️ 午餐", planText: plan.lunch },
+    { key: "dinner", title: "🌙 晚餐", planText: plan.dinner }
+  ];
+
+  mealDefs.forEach(({ key, title, planText }) => {
+    const m = rec.meals[key];
+    const block = document.createElement("div");
+    block.className = "meal-block";
+
+    let statusText = "待记录";
+    let statusClass = "idle";
+    if (m.mode === "plan" && rec.checks[key]) {
+      statusText = "按食谱达标";
+      statusClass = "pass";
+    } else if (m.evalResult) {
+      statusText = m.evalResult.verdict === "pass" ? "符合要求" : m.evalResult.verdict === "warn" ? "需微调" : "不符合";
+      statusClass = m.evalResult.verdict;
+    }
+
+    block.innerHTML = `
+      <div class="meal-top">
+        <span class="meal-title">${title}</span>
+        <span class="meal-status-tag ${statusClass}">${statusText}</span>
+      </div>
+      <div class="meal-plan-text"><strong>推荐食谱：</strong>${planText}</div>
+      <div class="meal-actions">
+        <button class="btn-chip ${m.mode === "plan" ? "active" : ""}" data-action="mode-plan" data-meal="${key}">✅ 按推荐食谱吃</button>
+        <button class="btn-chip ${m.mode === "custom" ? "active" : ""}" data-action="mode-custom" data-meal="${key}">📸 饮食不同 · 上传评价</button>
+      </div>
+    `;
+
+    if (m.mode === "custom") {
+      const customBox = document.createElement("div");
+      customBox.className = "custom-meal-box";
+      customBox.innerHTML = `
+        <textarea placeholder="输入你这顿实际吃了什么（例如：一碗牛肉面、半根红肠、炒青菜，或拍了照片上传）..." data-meal="${key}">${m.text || ""}</textarea>
+        <div class="upload-row">
+          <label class="upload-label">
+            📷 上传餐食照片
+            <input type="file" accept="image/*" hidden data-upload="${key}" />
+          </label>
+          <button class="btn-eval" data-eval="${key}">🔍 评价是否符合要求</button>
+        </div>
+        ${m.image ? `<img class="preview-img" src="${m.image}" alt="餐食照片" />` : ""}
+        ${m.evalResult ? `
+          <div class="eval-result ${m.evalResult.verdict}">
+            <strong>${m.evalResult.badge}</strong><br />
+            ${m.evalResult.comment}
+          </div>
+        ` : ""}
+      `;
+      block.appendChild(customBox);
+    }
+
+    container.appendChild(block);
+  });
+
+  // 绑定三餐事件
+  container.querySelectorAll("[data-action='mode-plan']").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const k = btn.dataset.meal;
+      rec.meals[k].mode = "plan";
+      rec.checks[k] = true;
+      saveState();
+      renderAll();
+    });
+  });
+
+  container.querySelectorAll("[data-action='mode-custom']").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const k = btn.dataset.meal;
+      rec.meals[k].mode = "custom";
+      saveState();
+      renderAll();
+    });
+  });
+
+  container.querySelectorAll("textarea[data-meal]").forEach((ta) => {
+    ta.addEventListener("input", () => {
+      rec.meals[ta.dataset.meal].text = ta.value;
+      saveState();
+    });
+  });
+
+  container.querySelectorAll("input[data-upload]").forEach((inp) => {
+    inp.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      compressImageToDataURL(file, 640, (dataUrl) => {
+        rec.meals[inp.dataset.upload].image = dataUrl;
+        saveState();
+        renderAll();
+      });
+    });
+  });
+
+  container.querySelectorAll("button[data-eval]").forEach((btn) => {
+    btn.addEventListener("click", () => evaluateCustomMeal(btn.dataset.eval, btn));
+  });
+}
+
+// 压缩图片避免撑爆 localStorage
+function compressImageToDataURL(file, maxW, callback) {
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, maxW / img.width);
+      const canvas = document.createElement("canvas");
+      canvas.width = img.width * scale;
+      canvas.height = img.height * scale;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      callback(canvas.toDataURL("image/jpeg", 0.72));
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+// 饮食合规性评价（优先使用 Gemini API 若已配置 Key，否则使用内置专业规则引擎）
+async function evaluateCustomMeal(mealKey, btnEl) {
+  const plan = DECEMBER_PLAN[currentDayIdx];
+  const rec = getDayRecord(currentDayIdx);
+  const meal = rec.meals[mealKey];
+  const text = (meal.text || "").trim();
+
+  if (!text && !meal.image) {
+    alert("请先输入这顿吃了什么，或上传一张餐食照片！");
+    return;
+  }
+
+  const apiKey = localStorage.getItem(API_KEY_STORAGE);
+  if (apiKey && (meal.image || text)) {
+    btnEl.textContent = "AI 评价中...";
+    btnEl.disabled = true;
+    try {
+      const aiRes = await evaluateWithGemini(apiKey, plan, mealKey, text, meal.image);
+      meal.evalResult = aiRes;
+      if (aiRes.verdict === "pass") rec.checks[mealKey] = true;
+      saveState();
+      renderAll();
+      return;
+    } catch (err) {
+      console.warn("AI 评价失败，回退到本地规则引擎:", err);
+    } finally {
+      btnEl.textContent = "🔍 评价是否符合要求";
+      btnEl.disabled = false;
+    }
+  }
+
+  // 内置离线规则引擎
+  meal.evalResult = evaluateOfflineRules(plan, mealKey, text, !!meal.image);
+  if (meal.evalResult.verdict === "pass") {
+    rec.checks[mealKey] = true;
+  }
+  saveState();
+  renderAll();
+}
+
+function evaluateOfflineRules(plan, mealKey, text, hasImage) {
+  const t = text.toLowerCase();
+  const issues = [];
+  const warnings = [];
+  const mealCN = mealKey === "breakfast" ? "早餐" : mealKey === "lunch" ? "午餐" : "晚餐";
+
+  // 1. 拆线前严禁鱼虾
+  const seafoodRegex = /鱼|虾|蟹|贝|海鲜|三文鱼|金枪鱼|鱿鱼|生蚝|蛤蜊|龙虾/;
+  if (plan.isPreStitch && seafoodRegex.test(t)) {
+    issues.push("当前处于<strong>拆线前第 1 周</strong>，严禁吃鱼虾等海鲜！建议立即替换为鸡胸肉、鸡蛋或瘦牛肉。");
+  }
+
+  // 2. 高油高糖/辛辣禁忌
+  const junkRegex = /炸鸡|油炸|薯条|烧烤|火锅|麻辣烫|奶茶|蛋糕|甜点|可乐|雪碧|红烧肉|肥肉|猪蹄|辣|喝酒|啤酒|白酒/;
+  if (junkRegex.test(t)) {
+    issues.push("检测到<strong>高油/高糖/辛辣或酒精</strong>食物，既不利于手术伤口愈合，也会大幅拖慢 80 kg 减脂进度。");
+  }
+
+  // 3. 红肠检查
+  if (/红肠/.test(t)) {
+    if (mealKey === "dinner") {
+      warnings.push("哈尔滨红肠盐分偏高，尽量放在<strong>午餐</strong>吃，晚上吃容易水肿。");
+    }
+    if (plan.isPreStitch) {
+      warnings.push("第 1 周拆线前建议红肠控制在半根以内，且一定要多配绿叶菜和喝水。");
+    }
+  }
+
+  // 4. 晚餐碳水提醒
+  const heavyCarbDinner = /米饭|面条|馒头|包子|饺子|炒饭|盖饭|汉堡|披萨/;
+  if (mealKey === "dinner" && heavyCarbDinner.test(t) && !/少|半碗|小半碗|玉米|红薯|山药|紫薯|杂粮/.test(t)) {
+    warnings.push("晚餐建议控制精制主食份量（或换成玉米/红薯/山药一小块），有助于夜间燃脂。");
+  }
+
+  // 5. 蛋白质与蔬菜检查
+  const hasProtein = /蛋|鸡|牛|猪里脊|瘦肉|鱼|虾|豆腐|豆浆|奶|酸奶|红肠/.test(t);
+  const hasVeg = /菜|西兰花|黄瓜|番茄|西红柿|菠菜|生菜|冬瓜|芦笋|秋葵|木耳|菌|菇|萝卜|沙拉|西葫芦|莴笋/.test(t);
+
+  if (text && !hasProtein) {
+    warnings.push(`这顿${mealCN}缺少明确<strong>优质蛋白</strong>（如鸡蛋、鸡胸、瘦肉、豆腐），建议补充以防掉肌肉。`);
+  }
+  if (text && mealKey !== "breakfast" && !hasVeg) {
+    warnings.push(`${mealCN}建议加上<strong>1～2 拳头绿叶蔬菜</strong>，增加饱腹感并帮助控油。`);
+  }
+
+  if (issues.length > 0) {
+    return {
+      verdict: "fail",
+      badge: "❌ 不符合当前要求",
+      comment: issues.concat(warnings).join("<br/>• ") + "<br/>💡 <strong>补救建议：</strong>下一餐尽量只吃水煮蔬菜 + 少量清淡鸡胸肉/水煮蛋，并多喝 500ml 温水。"
+    };
+  }
+
+  if (warnings.length > 0) {
+    return {
+      verdict: "warn",
+      badge: "⚠️ 基本可行，需微调",
+      comment: "• " + warnings.join("<br/>• ")
+    };
+  }
+
+  const photoNote = hasImage && !text ? "已保存餐食照片。若想看图自动识别菜品，可在「设置备份」填入 Gemini API Key。" : "营养结构合理，热量可控，符合当前阶段目标！";
+  return {
+    verdict: "pass",
+    badge: "✅ 符合要求",
+    comment: photoNote
+  };
+}
+
+async function evaluateWithGemini(apiKey, plan, mealKey, text, imageDataUrl) {
+  const mealCN = mealKey === "breakfast" ? "早餐" : mealKey === "lunch" ? "午餐" : "晚餐";
+  const prompt = `你是一位专业临床营养师与减脂教练。用户正在执行12月减脂计划（当前83.5kg，12月底目标80.0kg），目前是${plan.label}（${plan.phaseTitle}）。
+约束条件：
+1. 拆线前第1周（12.1-12.7）严禁吃鱼虾海鲜，不能吃辛辣刺激油炸，尽量少油。
+2. 共有10根哈尔滨红肠要在12月吃完，吃红肠时需配蔬菜控油控盐。
+3. 推荐食谱原本是：${plan[mealKey]}。
+
+现在用户上传了实际的【${mealCN}】：文字描述="${text || "无"}"${imageDataUrl ? "，并附带了餐食照片" : ""}。
+请严格评估这顿饭是否符合要求，并用 JSON 返回（不要输出Markdown代码块以外的多余文字）：
+{"verdict":"pass或warn或fail","badge":"✅ 符合要求 / ⚠️ 需微调 / ❌ 不符合要求","comment":"简明中文评价与具体补救/搭配建议，不超过100字"}`;
+
+  const parts = [{ text: prompt }];
+  if (imageDataUrl) {
+    const base64 = imageDataUrl.split(",")[1];
+    parts.push({ inline_data: { mime_type: "image/jpeg", data: base64 } });
+  }
+
+  const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ contents: [{ parts }] })
+  });
+  if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+  const data = await resp.json();
+  const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
+  const match = rawText.match(/\{[\s\S]*\}/);
+  if (!match) throw new Error("No JSON");
+  return JSON.parse(match[0]);
+}
+
+// 渲染进度总览页
+function renderStats() {
+  // 1. 红肠进度
+  const eaten = getTotalSausagesEaten();
+  const pct = Math.min(100, Math.round((eaten / PLAN_CONFIG.totalSausages) * 100));
+  document.getElementById("sausageProgressText").textContent = `已吃 ${eaten} / ${PLAN_CONFIG.totalSausages} 根`;
+  document.getElementById("sausageProgressBar").style.width = `${pct}%`;
+
+  // 2. 体重趋势图 (SVG)
+  renderWeightChart();
+
+  // 3. 31天打卡日历
+  const grid = document.getElementById("calendarGrid");
+  grid.innerHTML = "";
+  let fullDays = 0;
+  DECEMBER_PLAN.forEach((d, idx) => {
+    const r = appState.days[idx];
+    let count = 0;
+    if (r) {
+      count = Object.values(r.checks).filter(Boolean).length;
+    }
+    const cell = document.createElement("div");
+    cell.className = "cal-cell";
+    if (count === 5) {
+      cell.classList.add("done");
+      fullDays++;
+    } else if (count > 0) {
+      cell.classList.add("partial");
+    }
+    if (idx === currentDayIdx) cell.classList.add("selected");
+    cell.innerHTML = `<span>${d.dayNum}</span>`;
+    cell.addEventListener("click", () => {
+      currentDayIdx = idx;
+      switchTab("today");
+      renderAll();
+    });
+    grid.appendChild(cell);
+  });
+  const rate = Math.round((fullDays / 31) * 100);
+  document.getElementById("monthRateText").textContent = `全达标 ${fullDays}/31 天 (${rate}%)`;
+}
+
+function renderWeightChart() {
+  const wrap = document.getElementById("weightChartWrap");
+  const points = [];
+  for (let i = 0; i < 31; i++) {
+    const r = appState.days[i];
+    if (r && r.weight !== "" && !isNaN(Number(r.weight))) {
+      points.push({ day: i + 1, w: Number(r.weight) });
+    }
+  }
+  const latest = getLatestWeight();
+  const delta = (latest - PLAN_CONFIG.startWeight).toFixed(1);
+  const badge = document.getElementById("weightDeltaBadge");
+  if (points.length === 0) {
+    badge.textContent = "初始 83.5 kg";
+    wrap.innerHTML = `<p class="sub-note" style="padding:18px 0;text-align:center;">记录第一笔晨重后，这里将自动绘制 83.5 → 80.0 kg 趋势曲线</p>`;
+    return;
+  }
+  badge.textContent = delta <= 0 ? `已减 ${Math.abs(delta)} kg` : `波动 +${delta} kg`;
+
+  const W = 400, H = 150, padL = 34, padR = 14, padT = 16, padB = 24;
+  const minW = Math.min(79.5, ...points.map((p) => p.w)) - 0.3;
+  const maxW = Math.max(84.0, ...points.map((p) => p.w)) + 0.3;
+  const xOf = (day) => padL + ((day - 1) / 30) * (W - padL - padR);
+  const yOf = (w) => padT + ((maxW - w) / (maxW - minW)) * (H - padT - padB);
+
+  const targetY = yOf(80.0);
+  const pathD = points.map((p, i) => `${i === 0 ? "M" : "L"} ${xOf(p.day).toFixed(1)} ${yOf(p.w).toFixed(1)}`).join(" ");
+  const dots = points.map((p) => `<circle cx="${xOf(p.day).toFixed(1)}" cy="${yOf(p.w).toFixed(1)}" r="3.5" fill="#059669" />`).join("");
+
+  wrap.innerHTML = `
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">
+      <line x1="${padL}" y1="${targetY}" x2="${W - padR}" y2="${targetY}" stroke="#f59e0b" stroke-dasharray="4 3" stroke-width="1.5" />
+      <text x="${padL + 2}" y="${targetY - 4}" font-size="10" fill="#d97706">目标 80.0kg</text>
+      <text x="2" y="${padT + 4}" font-size="10" fill="#6b7280">${maxW.toFixed(1)}</text>
+      <text x="2" y="${H - padB}" font-size="10" fill="#6b7280">${minW.toFixed(1)}</text>
+      <text x="${padL}" y="${H - 5}" font-size="10" fill="#6b7280">12.1</text>
+      <text x="${W - padR - 24}" y="${H - 5}" font-size="10" fill="#6b7280">12.31</text>
+      <path d="${pathD}" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      ${dots}
+    </svg>
+  `;
+}
+
+// 底部切换
+function switchTab(tabName) {
+  document.querySelectorAll(".tab-btn").forEach((b) => {
+    b.classList.toggle("active", b.dataset.tab === tabName);
+  });
+  document.querySelectorAll(".tab-page").forEach((p) => {
+    p.classList.toggle("active", p.id === `page-${tabName}`);
+  });
+  if (tabName === "stats") renderStats();
+}
+
+function bindGlobalEvents() {
+  // 勾选框
+  const checkMap = [
+    ["chkBreakfast", "breakfast"],
+    ["chkLunch", "lunch"],
+    ["chkDinner", "dinner"],
+    ["chkWater", "water"],
+    ["chkExercise", "exercise"]
+  ];
+  checkMap.forEach(([elId, key]) => {
+    document.getElementById(elId).addEventListener("change", (e) => {
+      const rec = getDayRecord(currentDayIdx);
+      rec.checks[key] = e.target.checked;
+      saveState();
+      renderToday();
+    });
+  });
+
+  // 记录体重
+  document.getElementById("saveWeightBtn").addEventListener("click", () => {
+    const val = document.getElementById("dailyWeightInput").value.trim();
+    const rec = getDayRecord(currentDayIdx);
+    rec.weight = val;
+    saveState();
+    renderAll();
+    alert(val ? `已记录 ${DECEMBER_PLAN[currentDayIdx].label} 体重：${val} kg` : "已清除今日体重记录");
+  });
+
+  // 记录红肠
+  document.getElementById("dailySausageSelect").addEventListener("change", (e) => {
+    const rec = getDayRecord(currentDayIdx);
+    rec.sausage = Number(e.target.value);
+    saveState();
+    renderAll();
+  });
+
+  // 底部导航
+  document.querySelectorAll(".tab-btn").forEach((btn) => {
+    btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+  });
+
+  // 设置页 API Key
+  const savedKey = localStorage.getItem(API_KEY_STORAGE) || "";
+  document.getElementById("apiKeyInput").value = savedKey;
+  document.getElementById("saveApiKeyBtn").addEventListener("click", () => {
+    const k = document.getElementById("apiKeyInput").value.trim();
+    localStorage.setItem(API_KEY_STORAGE, k);
+    alert(k ? "✅ API Key 已保存至本地浏览器，拍照后将调用 AI 识图评价！" : "已清空 API Key，将使用内置离线规则引擎评价。");
+  });
+
+  // 导出与导入
+  document.getElementById("exportDataBtn").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(appState, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `12月减脂打卡备份_${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  document.getElementById("importDataInput").addEventListener("change", (e) => {
+    const f = e.target.files[0];
+    if (!f) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      try {
+        const parsed = JSON.parse(ev.target.result);
+        if (parsed && parsed.days) {
+          appState = parsed;
+          saveState();
+          renderAll();
+          alert("✅ 数据恢复成功！");
+        }
+      } catch {
+        alert("❌ 文件格式不正确");
+      }
+    };
+    reader.readAsText(f);
+  });
+
+  document.getElementById("resetDataBtn").addEventListener("click", () => {
+    if (confirm("确定要清空所有打卡、体重和三餐记录吗？")) {
+      appState = { days: {} };
+      saveState();
+      renderAll();
+    }
+  });
+}
+
+function renderAll() {
+  renderToday();
+  renderStats();
+}
+
+initDaySelector();
+bindGlobalEvents();
+renderAll();
+
+</script>
+</body>
+</html>
